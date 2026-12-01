@@ -13,4 +13,6 @@ public record CompanyRegistrationRequest(
     @NotBlank @Pattern(regexp="[\\p{L} ]{2,80}") @Schema(example="Chávez") String lastName,
     @NotBlank @Pattern(regexp="[0-9]{9,15}") @Schema(example="945000101") String phone,
     @NotBlank @Email @Schema(example="gerente@empresa.example") String email,
-    @NotBlank @Size(min=10) @Schema(example="SafeLab2026%") String password) { }
+    @NotBlank @Size(min=10) @Schema(example="SafeLab2026%") String password,
+    Boolean termsAccepted,
+    String termsVersion) { }

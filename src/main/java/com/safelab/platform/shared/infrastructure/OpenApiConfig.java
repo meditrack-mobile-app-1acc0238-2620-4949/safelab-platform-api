@@ -24,7 +24,7 @@ public class OpenApiConfig {
         Server current = new Server().url("/").description("Servidor actual (local o Render)");
         return new OpenAPI()
             .addServersItem(current)
-            .info(new Info().title("SafeLab Platform API").version("2.5.1"))
+            .info(new Info().title("SafeLab Platform API").version("2.5.2"))
             .addSecurityItem(new SecurityRequirement().addList("bearerAuth"))
             .components(new Components().addSecuritySchemes("bearerAuth", new SecurityScheme()
                 .type(SecurityScheme.Type.HTTP).scheme("bearer")
