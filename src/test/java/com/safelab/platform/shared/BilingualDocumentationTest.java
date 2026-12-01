@@ -28,8 +28,8 @@ class BilingualDocumentationTest {
         JsonNode es = spec("es");
         JsonNode en = spec("en");
         assertEquals(keys(es.path("paths")), keys(en.path("paths")));
-        assertEquals(66, countOperations(es.path("paths")));
-        assertEquals(66, countOperations(en.path("paths")));
+        assertEquals(70, countOperations(es.path("paths")));
+        assertEquals(70, countOperations(en.path("paths")));
         assertEquals("Iniciar sesión con correo o username",
             es.path("paths").path("/api/v1/auth/login").path("post").path("summary").asText());
         assertEquals("Sign in with email or username",
@@ -59,8 +59,8 @@ class BilingualDocumentationTest {
         JsonNode esTags = spec("es").path("tags");
         JsonNode enTags = spec("en").path("tags");
         assertTrue(esTags.isArray() && enTags.isArray());
-        assertEquals(14, esTags.size());
-        assertEquals(14, enTags.size());
+        assertEquals(15, esTags.size());
+        assertEquals(15, enTags.size());
         assertEquals("00. Salud local", esTags.get(0).path("name").asText());
         assertEquals("00. Local health", enTags.get(0).path("name").asText());
         assertEquals("01. Gestión de Identidad y Accesos", esTags.get(1).path("name").asText());

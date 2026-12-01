@@ -9,4 +9,6 @@ public record InvitationRegisterRequest(
     @NotBlank @Pattern(regexp="[\\p{L} ]{2,80}") String firstName,
     @NotBlank @Pattern(regexp="[\\p{L} ]{2,80}") String lastName,
     @NotBlank @Pattern(regexp="[0-9]{9,15}") String phone,
-    @NotBlank @Size(min=10) String password) { }
+    @NotBlank @Size(min=10) String password,
+    Boolean termsAccepted,
+    String termsVersion) { }

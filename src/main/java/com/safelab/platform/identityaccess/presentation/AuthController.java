@@ -26,6 +26,8 @@ public class AuthController {
     private final AuthService sessions;
     private final DataGateway db;
     private final PasswordEncoder passwordEncoder;
+    @org.springframework.beans.factory.annotation.Value("${SAFELAB_REQUIRE_TERMS:false}")
+    private boolean requireTerms;
     private static final Pattern PASSWORD = Pattern.compile("^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[@%&$]).{10,}$");
     public AuthController(AuthService sessions,DataGateway db,PasswordEncoder passwordEncoder){
         this.sessions=sessions;this.db=db;this.passwordEncoder=passwordEncoder;
@@ -49,6 +51,7 @@ public class AuthController {
     @Transactional
     public ResponseEntity<ObjectNode> registerCompany(@Valid @RequestBody CompanyRegistrationRequest request) {
         checkPassword(request.password());
+        TermsConsent.validate(request.termsAccepted(), request.termsVersion(), requireTerms);
         for(JsonNode item:db.all("organizations"))
             if(request.ruc().equals(item.path("ruc").asText()))throw new ApiException(HttpStatus.CONFLICT,"RUC_ALREADY_REGISTERED","El RUC ya se encuentra registrado.");
         checkEmail(request.email());
@@ -62,6 +65,7 @@ public class AuthController {
         user.put("fullName",request.firstName().trim()+" "+request.lastName().trim());user.put("phone",request.phone());user.put("role","organizationAdmin");
         user.put("status","pending_corporate_verification");user.put("organizationId",orgId);user.put("organization",request.companyName().trim());
         user.put("segment",request.segment());user.set("facilityIds",db.array());user.set("resourceIds",db.array());
+        TermsConsent.record(user, request.termsAccepted(), request.termsVersion());
         db.create("users",user);
         ObjectNode result=db.object();result.put("message","Registro recibido. Falta verificar la empresa y el pago.");
         result.put("status","pending_corporate_verification");result.put("organizationId",orgId);result.put("userId",uid);
@@ -74,6 +78,7 @@ public class AuthController {
     @Transactional
     public ResponseEntity<ObjectNode> registerInvited(@Valid @RequestBody InvitationRegisterRequest request){
         checkPassword(request.password());
+        TermsConsent.validate(request.termsAccepted(), request.termsVersion(), requireTerms);
         JsonNode invitation=null;
         for(JsonNode value:db.all("invitations"))if(request.code().equals(value.path("code").asText())){invitation=value;break;}
         if(invitation==null)throw new ApiException(HttpStatus.NOT_FOUND,"INVITATION_NOT_FOUND","Código de invitación no encontrado.");
@@ -89,6 +94,7 @@ public class AuthController {
         JsonNode organization=db.get("organizations",invitation.path("organizationId").asText());
         user.put("organization",organization.path("name").asText());user.put("segment",organization.path("segment").asText());
         user.set("facilityIds",invitation.path("facilityIds").deepCopy());user.set("resourceIds",invitation.path("resourceIds").deepCopy());
+        TermsConsent.record(user, request.termsAccepted(), request.termsVersion());
         db.create("users",user);
         ObjectNode patch=db.object();patch.put("status","used");patch.put("usedBy",user.path("id").asText());
         db.patch("invitations",invitation.path("id").asText(),patch);

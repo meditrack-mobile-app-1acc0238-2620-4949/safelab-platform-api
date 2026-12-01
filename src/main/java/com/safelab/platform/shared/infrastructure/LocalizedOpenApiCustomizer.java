@@ -93,7 +93,7 @@ public class LocalizedOpenApiCustomizer implements OpenApiCustomizer {
     @Override
     public void customise(OpenAPI api) {
         api.setInfo(new Info().title(t("api.title", "SafeLab Platform API"))
-            .version("2.0.0").description(t("api.description", "SafeLab local API")));
+            .version("2.5.2").description(t("api.description", "SafeLab local API")));
         if (api.getComponents() == null) api.setComponents(new io.swagger.v3.oas.models.Components());
         if (api.getComponents().getSecuritySchemes() != null
                 && api.getComponents().getSecuritySchemes().get("bearerAuth") != null) {

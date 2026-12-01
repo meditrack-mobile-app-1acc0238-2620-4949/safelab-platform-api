@@ -12,7 +12,7 @@ WORKDIR /app
 ENV PORT=10000 \
     SPRING_PROFILES_ACTIVE=postgres \
     JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=60.0 -XX:InitialRAMPercentage=15.0 -XX:+ExitOnOutOfMemoryError -Dfile.encoding=UTF-8"
-COPY --from=build /build/target/safelab-platform-api-2.5.1.jar /app/app.jar
+COPY --from=build /build/target/safelab-platform-api-2.5.2.jar /app/app.jar
 USER 10001
 EXPOSE 10000
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
